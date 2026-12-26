@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <site>
-   <feature url="features/de.tools400.perspectivetransfer.feature_1.0.0.b001.jar" id="de.tools400.perspectivetransfer.feature" version="1.0.0.b001">
+   <feature url="features/de.tools400.perspectivetransfer.feature_1.0.0.r.jar" id="de.tools400.perspectivetransfer.feature" version="1.0.0.r">
       <category name="de.tools400.perspectivetransfer"/>
    </feature>
    <category-def name="de.tools400.perspectivetransfer" label="Perspective Transfer">

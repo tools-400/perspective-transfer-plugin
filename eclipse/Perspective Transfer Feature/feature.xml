@@ -2,7 +2,7 @@
 <feature
       id="de.tools400.perspectivetransfer.feature"
       label="Perspective Transfer"
-      version="1.0.0.b001"
+      version="1.0.0.r"
       provider-name="Tools/400">
 
    <description>
