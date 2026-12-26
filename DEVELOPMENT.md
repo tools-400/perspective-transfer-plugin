@@ -14,6 +14,7 @@ How the plug-in works, how to test it and how to build its update site. For its 
   * `Perspective Transfer Launches (RDi 9.6)`, `(RDi 9.8)` and `(RDi 9.9)` have the launch
     configurations. Import only the project of the running RDi, because the selected bundles depend
     on the version.
+* The project `Perspective Transfer Build` in `build` sets the version and packs the update site.
 * The launch configurations `Perspective Transfer (de)` and `(en)` start a test instance with the UI
   tools of iAgentBridge on the port 39296, 39298 or 39299. The plug-ins of iAgentBridge come from
   the target platform.
@@ -68,12 +69,21 @@ until the restart, therefore each test uses its own one. Run both launch configu
 
 ## Update site
 
-Build it in RDi 9.6, the oldest supported version:
+Build it in RDi 9.6, the oldest supported version. The repository must lie directly in the
+workspace folder, because the build searches the projects there.
 
-1. Set the new version in `META-INF/MANIFEST.MF` of the plug-in, in `feature.xml` and in `site.xml`
-   (`url` and `version`). RDi does not offer an update with an unchanged version.
-2. Delete `features`, `plugins`, `artifacts.jar` and `content.jar` in
-   `Perspective Transfer Update Site`.
+1. Set the new version in `build.version` of
+   `build/Perspective Transfer Build/build/build.properties`. RDi does not offer an update with an
+   unchanged version.
+2. Run the target `build` with the launch configuration `Perspective Transfer Build build.xml`. It
+   writes the version into `MANIFEST.MF`, `feature.xml` and `site.xml`, and empties the update site.
 3. Choose *PDE Tools > Build Site* in the context menu of `site.xml`.
+4. For a ZIP file of the update site, run the targets `prepareUpdateSite` and `createZipFile`. It
+   is written to `build/Perspective Transfer Build/upload/sf-files`.
 
 The built files are not in Git.
+
+`build.xml` is shared with the other tools-400 plug-ins and must stay byte-identical: change it in
+all of them or not at all. The settings of this plug-in are in `build.properties`. It has no home
+page, no published update site, no help and no manual, therefore the targets `createGitHubFiles`
+and `uploadGitHubFiles` fail with *Pages repository not found*.
