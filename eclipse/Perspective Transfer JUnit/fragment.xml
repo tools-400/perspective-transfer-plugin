@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<fragment>
+   <!-- An import changes a perspective of a plug-in until the restart: each test uses its own one. -->
+   <extension
+         point="org.eclipse.ui.perspectives">
+      <perspective
+            class="de.tools400.perspectivetransfer.workbenchtest.TestPerspectiveFactory"
+            id="de.tools400.perspectivetransfer.test.customized"
+            name="Customized - Test">
+      </perspective>
+      <perspective
+            class="de.tools400.perspectivetransfer.workbenchtest.TestPerspectiveFactory"
+            id="de.tools400.perspectivetransfer.test.unchanged"
+            name="Unchanged - Test">
+      </perspective>
+      <perspective
+            class="de.tools400.perspectivetransfer.workbenchtest.TestPerspectiveFactory"
+            id="de.tools400.perspectivetransfer.test.translated"
+            name="Translated - Test">
+      </perspective>
+      <perspective
+            class="de.tools400.perspectivetransfer.workbenchtest.TestPerspectiveFactory"
+            id="de.tools400.perspectivetransfer.test.rejected"
+            name="Rejected - Test">
+      </perspective>
+   </extension>
+</fragment>

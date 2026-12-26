@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feature
+      id="de.tools400.perspectivetransfer.feature"
+      label="Perspective Transfer"
+      version="1.0.0.b001"
+      provider-name="Tools/400">
+
+   <description>
+      %description
+   </description>
+
+   <copyright>
+      %copyright
+   </copyright>
+
+   <license url="http://www.eclipse.org/legal/cpl-v10.html">
+      %license
+   </license>
+
+   <plugin
+         id="de.tools400.perspectivetransfer.plugin"
+         download-size="0"
+         install-size="0"
+         version="0.0.0"
+         unpack="false"/>
+
+</feature>

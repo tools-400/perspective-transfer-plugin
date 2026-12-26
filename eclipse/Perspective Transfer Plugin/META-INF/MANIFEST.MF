@@ -1,0 +1,14 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: %Bundle-Name
+Bundle-SymbolicName: de.tools400.perspectivetransfer.plugin;singleton:=true
+Bundle-Version: 1.0.0.b001
+Bundle-Vendor: Tools/400
+Bundle-Localization: plugin
+Bundle-Activator: de.tools400.perspectivetransfer.PerspectiveTransferPlugin
+Bundle-RequiredExecutionEnvironment: JavaSE-1.8
+Bundle-ActivationPolicy: lazy
+Require-Bundle: org.eclipse.core.runtime,
+ org.eclipse.ui,
+ org.eclipse.e4.core.services,
+ org.eclipse.e4.ui.model.workbench
