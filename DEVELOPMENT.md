@@ -17,7 +17,8 @@ How the plug-in works, how to test it and how to build its update site. For its 
 * The project `Perspective Transfer Build` in `build` sets the version and packs the update site.
 * The launch configurations `Perspective Transfer (de)` and `(en)` start a test instance with the UI
   tools of iAgentBridge on the port 39296, 39298 or 39299. The plug-ins of iAgentBridge come from
-  the target platform.
+  the workspace: import and open the projects `iAgentBridge Core Plugin` and `iAgentBridge UI
+  Plugin`.
 
 ## Architecture
 
@@ -79,7 +80,8 @@ workspace folder, because the build searches the projects there.
    writes the version into `MANIFEST.MF`, `feature.xml` and `site.xml`, and empties the update site.
 3. Choose *PDE Tools > Build Site* in the context menu of `site.xml`.
 4. For a ZIP file of the update site, run the targets `prepareUpdateSite` and `createZipFile`. It
-   is written to `build/Perspective Transfer Build/upload/sf-files`.
+   is written to `build/Perspective Transfer Build/upload/sf-files`, for a beta version to its
+   subfolder `beta-version`.
 
 The built files are not in Git.
 
