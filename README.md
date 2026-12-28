@@ -24,15 +24,16 @@ workspace to another, for example from RDi 9.8 to RDi 9.6 and 9.9.
 
 ## Installation
 
-1. Download the ZIP file of the update site from the
-   [latest release](https://github.com/tools-400/perspective-transfer-plugin/releases/latest). Do
-   not unpack it.
-2. Choose *Help > Install New Software...* in RDi.
-3. Click *Add...* and *Archive...*, and select the ZIP file.
-4. Select *Perspective Transfer*, finish the wizard and restart RDi.
+1. Choose *Help > Install New Software...* in RDi.
+2. Click *Add...* and enter the URL of the update site:
+   `https://tools-400.github.io/perspective-transfer/update-site/eclipse/rdi8.0/`
+3. Select *Perspective Transfer*, finish the wizard and restart RDi.
 
-There is no update site on the web, therefore *Help > Check for Updates* does not find a new
-version. Install it from its ZIP file in the same way.
+*Help > Check for Updates* finds a new version.
+
+Without access to the Internet, download the ZIP file from the
+[files page](https://tools-400.github.io/perspective-transfer/files/). Do not unpack it, but select
+it with *Add...* and *Archive...* in step 2.
 
 ## Usage
 
@@ -48,3 +49,7 @@ How the plug-in works internally, how to run the tests and how to build the upda
 This software is free and provided without warranty. You use it at your own risk: test it with
 non-critical data first, and back up your data before you use it. The [license](LICENSE) applies in
 addition.
+
+## See Also
+
+* [Home page and update site](https://tools-400.github.io/perspective-transfer/)

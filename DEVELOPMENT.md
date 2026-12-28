@@ -14,7 +14,12 @@ How the plug-in works, how to test it and how to build its update site. For its 
   * `Perspective Transfer Launches (RDi 9.6)`, `(RDi 9.8)` and `(RDi 9.9)` have the launch
     configurations. Import only the project of the running RDi, because the selected bundles depend
     on the version.
-* The project `Perspective Transfer Build` in `build` sets the version and packs the update site.
+* Projects in `build`:
+  * `Perspective Transfer Build` sets the version and creates the files of the GitHub pages.
+  * `Perspective Transfer Homepage` has the templates of the GitHub pages: the home page, the files
+    page, the page of the update site and the logo.
+* The GitHub pages with the update site are in the repository
+  [perspective-transfer](https://github.com/tools-400/perspective-transfer), folder `docs`.
 * The launch configurations `Perspective Transfer (de)` and `(en)` start a test instance with the UI
   tools of iAgentBridge on the port 39296, 39298 or 39299. The plug-ins of iAgentBridge come from
   the workspace: import and open the projects `iAgentBridge Core Plugin` and `iAgentBridge UI
@@ -70,8 +75,8 @@ until the restart, therefore each test uses its own one. Run both launch configu
 
 ## Update site
 
-Build it in RDi 9.6, the oldest supported version. The repository must lie directly in the
-workspace folder, because the build searches the projects there.
+Build it in RDi 9.6, the oldest supported version. This repository and `perspective-transfer` must
+lie directly in the workspace folder, because the build searches the projects there.
 
 1. Set the new version in `build.version` of
    `build/Perspective Transfer Build/build/build.properties`. RDi does not offer an update with an
@@ -79,20 +84,24 @@ workspace folder, because the build searches the projects there.
 2. Run the target `build` with the launch configuration `Perspective Transfer Build build.xml`. It
    writes the version into `MANIFEST.MF`, `feature.xml` and `site.xml`, and empties the update site.
 3. Choose *PDE Tools > Build Site* in the context menu of `site.xml`.
-4. For a ZIP file of the update site, run the targets `prepareUpdateSite` and `createZipFile`. It
-   is written to `build/Perspective Transfer Build/upload/sf-files`, for a beta version to its
-   subfolder `beta-version`.
+4. Run the target `createGitHubFiles`. It writes the ZIP file, the update site and the pages to
+   `build/Perspective Transfer Build/upload`.
+5. Run the target `uploadGitHubFiles`. It empties `docs` of `perspective-transfer`, for a beta
+   version `docs/beta-version`, and copies the new files there. Change the pages therefore in
+   `Perspective Transfer Homepage`, never in `docs`.
 
-The built files are not in Git.
+The built files are not in Git of this repository.
 
 ## Release
 
 A release version ends with `.r`, a beta version with `.bNNN`.
 
-1. Build the update site and its ZIP file with the release version, see [Update site](#update-site).
+1. Build the update site with the release version, see [Update site](#update-site).
 2. Commit `Prepare v<version>.` and push it. The workflow `.github/workflows/tag-release.yml` tags
    the commit with `v<version>`.
-3. Create the GitHub release of this tag with the ZIP file:
+3. Commit `Release v<version>.` in `perspective-transfer` and push it. This publishes the update
+   site.
+4. Create the GitHub release of this tag with the ZIP file:
 
    ```bash
    gh release create v<version> --verify-tag --title "Perspective Transfer v<version>" "<ZIP file>"
@@ -101,6 +110,5 @@ A release version ends with `.r`, a beta version with `.bNNN`.
 ## Shared build.xml
 
 `build.xml` is shared with the other tools-400 plug-ins and must stay byte-identical: change it in
-all of them or not at all. The settings of this plug-in are in `build.properties`. It has no home
-page, no published update site, no help and no manual, therefore the targets `createGitHubFiles`
-and `uploadGitHubFiles` fail with *Pages repository not found*.
+all of them or not at all. The settings of this plug-in are in `build.properties`. It has no help
+and no manual.
