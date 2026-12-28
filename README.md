@@ -6,6 +6,8 @@ Perspective Transfer is a plug-in for IBM Rational Developer for i (RDi). It tra
 perspectives that you saved with *Window > Perspective > Save Perspective As...* from one RDi or
 workspace to another, for example from RDi 9.8 to RDi 9.6 and 9.9.
 
+Further information is available on the [Perspective Transfer web site](https://tools-400.github.io/perspective-transfer/).
+
 ## Features
 
 * **Export**: writes the selected perspectives into a preference file (`*.epf`), without the other
@@ -52,4 +54,5 @@ addition.
 
 ## See Also
 
-* [Home page and update site](https://tools-400.github.io/perspective-transfer/)
+* [Perspective Transfer web site](https://tools-400.github.io/perspective-transfer/)
+* [Perspective Transfer Update Site](https://github.com/tools-400/perspective-transfer)

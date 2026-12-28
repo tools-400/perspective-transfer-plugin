@@ -99,13 +99,11 @@ A release version ends with `.r`, a beta version with `.bNNN`.
 1. Build the update site with the release version, see [Update site](#update-site).
 2. Commit `Prepare v<version>.` and push it. The workflow `.github/workflows/tag-release.yml` tags
    the commit with `v<version>`.
-3. Commit `Release v<version>.` in `perspective-transfer` and push it. This publishes the update
-   site.
-4. Create the GitHub release of this tag with the ZIP file:
+3. Commit `Release v<version>.` in the repository `perspective-transfer` and push it within 30 minutes.
+   GitHub Pages publishes the update site, and the workflow `release.yml` tags the commit and creates
+   the GitHub release with the ZIP file.
 
-   ```bash
-   gh release create v<version> --verify-tag --title "Perspective Transfer v<version>" "<ZIP file>"
-   ```
+The workflow `.github/workflows/mirror-release.yml` copies this release into this repository.
 
 ## Shared build.xml
 
