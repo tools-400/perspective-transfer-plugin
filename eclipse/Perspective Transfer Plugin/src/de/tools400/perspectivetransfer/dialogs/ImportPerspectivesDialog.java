@@ -212,8 +212,11 @@ public class ImportPerspectivesDialog extends TitleAreaDialog {
     private void showResult(ImportResult aResult) {
 
         StringBuilder text = new StringBuilder();
-        List<String> openPerspectives = aResult.getImported().stream().filter(transfer::isOpen).collect(Collectors.toList());
-        appendParagraph(text, Messages.Info_Imported_A, aResult.getImported());
+        List<String> imported = aResult.getImported();
+        List<String> openPerspectives = imported.stream().filter(transfer::isOpen).collect(Collectors.toList());
+        if (!imported.isEmpty()) {
+            text.append(NLS.bind(Messages.Info_Imported_A_perspectives, Integer.valueOf(imported.size())));
+        }
         appendParagraph(text, Messages.Info_Reset_open_perspectives_A, openPerspectives);
         appendParagraph(text, Messages.Error_Not_imported_A, aResult.getFailed());
 

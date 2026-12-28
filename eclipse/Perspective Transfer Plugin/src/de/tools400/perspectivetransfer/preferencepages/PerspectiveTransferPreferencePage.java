@@ -44,7 +44,6 @@ import de.tools400.perspectivetransfer.transfer.PerspectiveTransfer;
 public class PerspectiveTransferPreferencePage extends PreferencePage implements IWorkbenchPreferencePage {
 
     private static final int COLUMN_WEIGHT = 100;
-    private static final String LIST_SEPARATOR = ", "; //$NON-NLS-1$
 
     private PerspectiveTransfer transfer;
 
@@ -170,7 +169,7 @@ public class PerspectiveTransferPreferencePage extends PreferencePage implements
         try {
             transfer.exportPerspectives(names, file);
             MessageDialog.openInformation(getShell(), Messages.Title_Export_perspectives,
-                NLS.bind(Messages.Info_Exported_A_B, file, String.join(LIST_SEPARATOR, names)));
+                NLS.bind(Messages.Info_Exported_A_perspectives_to_B, Integer.valueOf(names.size()), file));
         } catch (CoreException | IOException e) {
             PerspectiveTransferPlugin.getDefault().logError("Could not export perspectives.", e); //$NON-NLS-1$
             showExportError(NLS.bind(Messages.Error_Cannot_export_A, e.getLocalizedMessage()));

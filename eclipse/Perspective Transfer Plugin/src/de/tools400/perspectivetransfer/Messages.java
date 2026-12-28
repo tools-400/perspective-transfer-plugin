@@ -46,13 +46,13 @@ public class Messages extends NLS {
     public static String Error_File_not_found;
     public static String Error_Cannot_read_file_A;
     public static String Error_Cannot_import_A;
-    public static String Info_Imported_A;
+    public static String Info_Imported_A_perspectives;
     public static String Info_Reset_open_perspectives_A;
     public static String Error_Not_imported_A;
 
     public static String Title_Export_perspectives;
     public static String Question_Replace_file_A;
-    public static String Info_Exported_A_B;
+    public static String Info_Exported_A_perspectives_to_B;
     public static String Error_Full_path_required;
     public static String Error_Folder_not_found_A;
     public static String Error_Cannot_export_A;
