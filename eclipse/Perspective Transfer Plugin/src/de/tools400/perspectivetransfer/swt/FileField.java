@@ -33,6 +33,7 @@ public class FileField {
     private static final String[] FILTER_EXTENSIONS = { "*.epf", "*.*" }; //$NON-NLS-1$ //$NON-NLS-2$
 
     private final Text pathText;
+    private final Button browseButton;
 
     /**
      * Creates the field.
@@ -59,9 +60,18 @@ public class FileField {
         pathText.setLayoutData(textData);
         pathText.addModifyListener(event -> aChangeListener.run());
 
-        Button browseButton = new Button(main, SWT.PUSH);
+        browseButton = new Button(main, SWT.PUSH);
         browseButton.setText(Messages.Label_Browse_dots);
         browseButton.addListener(SWT.Selection, event -> browse(aFileDialogStyle));
+    }
+
+    /**
+     * Returns the button, that opens the file dialog.
+     *
+     * @return the button 'Browse...'
+     */
+    public Button getBrowseButton() {
+        return browseButton;
     }
 
     private void browse(int aFileDialogStyle) {

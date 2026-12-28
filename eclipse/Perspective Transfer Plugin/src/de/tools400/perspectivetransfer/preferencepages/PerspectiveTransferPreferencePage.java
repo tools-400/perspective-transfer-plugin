@@ -51,6 +51,7 @@ public class PerspectiveTransferPreferencePage extends PreferencePage implements
     private CheckTable<String> table;
     private FileField fileField;
     private Button exportButton;
+    private Button importButton;
 
     public PerspectiveTransferPreferencePage() {
         setDescription(Messages.Description_preference_page);
@@ -73,6 +74,7 @@ public class PerspectiveTransferPreferencePage extends PreferencePage implements
 
         createExportGroup(main);
         createImportGroup(main);
+        setSameWidth(fileField.getBrowseButton(), exportButton, importButton);
         refresh();
 
         return main;
@@ -107,9 +109,31 @@ public class PerspectiveTransferPreferencePage extends PreferencePage implements
         label.setText(Messages.Label_Import_perspectives);
         label.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false));
 
-        Button importButton = new Button(group, SWT.PUSH);
+        importButton = new Button(group, SWT.PUSH);
         importButton.setText(Messages.Label_Import_dots);
         importButton.addListener(SWT.Selection, event -> importPerspectives());
+    }
+
+    /**
+     * Gives the buttons the width of the widest of them.
+     *
+     * @param someButtons - buttons in parents with a grid layout
+     */
+    private static void setSameWidth(Button... someButtons) {
+
+        int width = 0;
+        for (Button button : someButtons) {
+            width = Math.max(width, button.computeSize(SWT.DEFAULT, SWT.DEFAULT).x);
+        }
+
+        for (Button button : someButtons) {
+            GridData data = (GridData)button.getLayoutData();
+            if (data == null) {
+                data = new GridData();
+                button.setLayoutData(data);
+            }
+            data.widthHint = width;
+        }
     }
 
     /**
