@@ -92,19 +92,6 @@ lie directly in the workspace folder, because the build searches the projects th
 
 The built files are not in Git of this repository.
 
-## Release
-
-A release version ends with `.r`, a beta version with `.bNNN`.
-
-1. Build the update site with the release version, see [Update site](#update-site).
-2. Commit `Prepare v<version>.` and push it. The workflow `.github/workflows/tag-release.yml` tags
-   the commit with `v<version>`.
-3. Commit `Release v<version>.` in the repository `perspective-transfer` and push it within 30 minutes.
-   GitHub Pages publishes the update site, and the workflow `release.yml` tags the commit and creates
-   the GitHub release with the ZIP file.
-
-The workflow `.github/workflows/mirror-release.yml` copies this release into this repository.
-
 ## Shared build.xml
 
 `build.xml` is shared with the other tools-400 plug-ins and must stay byte-identical: change it in
