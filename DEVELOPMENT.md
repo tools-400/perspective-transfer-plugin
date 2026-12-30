@@ -21,7 +21,7 @@ How the plug-in works, how to test it and how to build its update site. For its 
 * The GitHub pages with the update site are in the repository
   [perspective-transfer](https://github.com/tools-400/perspective-transfer), folder `docs`.
 * The launch configurations `Perspective Transfer (de)` and `(en)` start a test instance with the UI
-  tools of iAgentBridge on the port 39296, 39298 or 39299. The plug-ins of iAgentBridge come from
+  tools of iAgentBridge on the port 39996, 39998 or 39999. The plug-ins of iAgentBridge come from
   the workspace: import and open the projects `iAgentBridge Core Plugin` and `iAgentBridge UI
   Plugin`.
 
